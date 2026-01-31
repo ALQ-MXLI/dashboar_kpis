@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+
+<t t-name="oBoard">
+    <div class="home_page">
+        <div class="container-fluid home_page">
+
+            <!-- Main Content ONLY -->
+            <t t-name="oWorkspace">
+                <div class="home_page_main">
+                    <div class="main-content">
+                        <div class="x-card text-color">
+
+                            <!-- HEADER -->
+                            <!-- HEADER -->
+                            <div class="header-bar">
+
+                                <!-- LEFT: Date Range Picker -->
+                                <div class="hb-left">
+
+                                    <select class="form-control hb-date"
+                                            t-att-value="this.state.oi_set.user_slicer"
+                                            t-on-change="onDtfChange">
+                                        <t t-foreach="this.state.dateFilterOptions" t-as="opt" t-key="opt.value">
+                                            <option t-att-value="opt.value">
+                                                <t t-esc="opt.label"/>
+                                            </option>
+                                        </t>
+                                    </select>
+
+                                    <t t-if="this.state.oi_set.user_slicer === 'custom'">
+                                        <span class="hb-label">Desde</span>
+                                        <input type="date"
+                                            class="form-control hb-date"
+                                            t-att-value="this.state.oi_set.date_from || ''"
+                                            t-on-change="onDateFromChange"/>
+
+                                        <span class="hb-label">Hasta</span>
+                                        <input type="date"
+                                            class="form-control hb-date"
+                                            t-att-value="this.state.oi_set.date_to || ''"
+                                            t-on-change="onDateToChange"/>
+
+                                        <button type="button"
+                                                class="btn btn-outline-secondary hb-clear"
+                                                t-on-click="clearDateRange"
+                                                title="Limpiar rango">
+                                            <i class="fa fa-times"></i>
+                                        </button>
+                                    </t>
+
+                                </div>
+                                <!-- RIGHT: Actions -->
+                                <div class="hb-right">
+                                    <button class="btn btn-link hb-icon"
+                                            t-on-click="btn_setting"
+                                            title="Setting">
+                                        <i class="fa fa-cog"></i>
+                                    </button>
+                                    <button t-if="this.state.isAdmin"
+                                            type="button"
+                                            class="btn btn-link hb-icon"
+                                            t-on-click="btn_kpi"
+                                            title="KPI">
+                                        <i class="fa fa-wrench"></i>
+                                    </button>
+                                </div>
+
+                            </div>
+
+                            <!-- CONTENT -->
+                            <div class="row" id="cardsContainer" style="display: flex; flex-wrap: wrap; gap: 10px;">
+                                <!-- Dynamic Cards will be inserted here -->
+                            </div>
+
+                            <div class="row" id="graphsContainer" style="display: flex; flex-wrap: wrap; gap: 0px; margin-top: 20px;">
+                                <!-- Dynamic Graphs will be inserted here -->
+                            </div>
+
+                            <div class="row" id="listsContainer" style="display: flex; flex-wrap: wrap; gap: 0px; margin-top: 20px;">
+                                <!-- Dynamic List will be inserted here -->
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </t>
+
+        </div>
+    </div>
+</t>
+
+</templates>
